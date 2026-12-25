@@ -1,0 +1,106 @@
+:root {
+  /* Light-Mode Figma Workspace Tokens */
+  --ts-canvas: #eceef2;
+  --ts-canvas-ink: #2a3140;
+  --ts-surface: #ffffff;
+  --ts-surface-subtle: #f7f8fa;
+  --ts-surface-hover: #f1f3f6;
+  --ts-surface-active: #eaf2ff;
+  --ts-code-bg: #f8f9fb;
+
+  --ts-border: #e2e5eb;
+  --ts-border-strong: #cfd5df;
+  --ts-border-subtle: #edf0f4;
+
+  --ts-text-primary: #111827;
+  --ts-text-secondary: #4b5563;
+  --ts-text-tertiary: #8b93a3;
+
+  --ts-accent: #0d74ce;
+  --ts-accent-hover: #0960ac;
+  --ts-accent-soft: rgba(13, 116, 206, 0.1);
+  --ts-accent-ring: rgba(13, 116, 206, 0.25);
+
+  --ts-warning: #b45309;
+  --ts-warning-bg: #fffbeb;
+  --ts-warning-border: #fcd34d;
+
+  --ts-success: #047857;
+  --ts-success-bg: #ecfdf5;
+  --ts-success-border: #a7f3d0;
+
+  --ts-danger: #dc2626;
+  --ts-danger-bg: #fef2f2;
+
+  /* Typography */
+  --ts-font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ts-font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  /* Radii & Elevations */
+  --ts-radius-xs: 4px;
+  --ts-radius-sm: 6px;
+  --ts-radius-md: 8px;
+  --ts-radius-lg: 12px;
+  --ts-radius-pill: 999px;
+
+  --ts-shadow-float: 0 2px 8px rgba(17, 24, 39, 0.06), 0 0 0 1px rgba(17, 24, 39, 0.06);
+  --ts-shadow-menu: 0 12px 32px rgba(17, 24, 39, 0.12), 0 2px 6px rgba(17, 24, 39, 0.05), 0 0 0 1px rgba(17, 24, 39, 0.06);
+  --ts-shadow-paper: 0 22px 48px -18px rgba(17, 24, 39, 0.22), 0 6px 16px -6px rgba(17, 24, 39, 0.1), 0 1px 3px rgba(17, 24, 39, 0.06);
+
+  /* Layout Dimensions */
+  --ts-topbar-h: 48px;
+  --ts-left-w: 272px;
+  --ts-right-w: 404px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--ts-font-ui);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ts-text-primary);
+  background: var(--ts-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Crisp Figma-style scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(107, 114, 128, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 114, 128, 0.45);
+}

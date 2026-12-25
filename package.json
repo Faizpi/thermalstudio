@@ -1,0 +1,11 @@
+{
+  "name": "thermal-studio-monorepo",
+  "private": true,
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "dev": "pnpm --filter @thermal-studio/studio dev",
+    "build": "pnpm --filter @thermal-studio/core build && pnpm --filter @thermal-studio/studio build",
+    "test": "pnpm --filter @thermal-studio/core test",
+    "typecheck": "pnpm --filter @thermal-studio/core typecheck && pnpm --filter @thermal-studio/studio typecheck"
+  }
+}

@@ -1,0 +1,430 @@
+/* Thermal Receipt & Die-Cut Label Canvas Styles */
+
+.ts-receipt-artboard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ts-artboard-label {
+  align-self: flex-start;
+  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ts-font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #5b6474;
+  user-select: none;
+}
+
+.ts-artboard-label strong {
+  color: var(--ts-accent);
+  font-weight: 600;
+}
+
+.ts-paper-shell {
+  position: relative;
+  filter: drop-shadow(0 18px 34px rgba(17, 24, 39, 0.16))
+    drop-shadow(0 4px 10px rgba(17, 24, 39, 0.08));
+}
+
+.ts-paper-shell.flat {
+  filter: drop-shadow(0 6px 18px rgba(17, 24, 39, 0.09));
+}
+
+.ts-paper-edge {
+  display: block;
+  width: 100%;
+  height: 9px;
+  color: #fffdf9;
+}
+
+.ts-paper-sheet {
+  position: relative;
+  background: #fffdf9;
+  color: #16181d;
+  font-family: var(--ts-font-mono);
+  padding: 18px var(--paper-pad-x, 20px) 16px;
+  overflow: visible;
+}
+
+.ts-paper-sheet.grid-mode {
+  background: #ffffff;
+}
+
+.ts-paper-sheet.w58 {
+  width: 312px;
+  --paper-pad-x: 18px;
+}
+
+.ts-paper-sheet.w80 {
+  width: 432px;
+  --paper-pad-x: 22px;
+}
+
+.ts-paper-print-area {
+  position: relative;
+  width: 100%;
+}
+
+/* Column Grid Ruler Overlay */
+.ts-col-ruler {
+  position: relative;
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(13, 116, 206, 0.35);
+  font-family: var(--ts-font-mono);
+  color: var(--ts-accent);
+  font-size: 8px;
+  line-height: 1.2;
+  user-select: none;
+}
+
+.ts-col-ruler-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.5px;
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: var(--ts-accent);
+}
+
+.ts-col-ruler-ticks {
+  display: grid;
+  width: 100%;
+  text-align: center;
+  font-size: 7px;
+  opacity: 0.85;
+}
+
+.ts-col-grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  z-index: 3;
+}
+
+.ts-col-grid-cell {
+  border-right: 1px solid rgba(13, 116, 206, 0.11);
+}
+
+.ts-col-grid-cell:first-child {
+  border-left: 1px solid rgba(13, 116, 206, 0.22);
+}
+
+.ts-col-grid-cell:last-child {
+  border-right: 1px solid rgba(13, 116, 206, 0.22);
+}
+
+.ts-col-grid-cell.major {
+  border-right-color: rgba(13, 116, 206, 0.28);
+}
+
+/* Interactive Figma-style Receipt Block Selection */
+.ts-rblock {
+  position: relative;
+  cursor: pointer;
+  border-radius: 2px;
+  margin: 0 -4px;
+  padding: 2px 4px;
+  transition: outline-color 80ms ease, background 80ms ease;
+  outline: 1px solid transparent;
+  z-index: 4;
+}
+
+.ts-rblock:hover {
+  outline: 1px dashed rgba(13, 116, 206, 0.55);
+  background: rgba(13, 116, 206, 0.025);
+}
+
+.ts-rblock.selected {
+  outline: 1.5px solid var(--ts-accent);
+  background: rgba(13, 116, 206, 0.045);
+}
+
+.ts-rblock-tag {
+  position: absolute;
+  top: -15px;
+  left: -1px;
+  padding: 1px 5px;
+  border-radius: 3px 3px 0 0;
+  background: var(--ts-accent);
+  color: #ffffff;
+  font-family: var(--ts-font-ui);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.ts-rblock-warn-dot {
+  position: absolute;
+  top: 2px;
+  right: -12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.ts-mono-line {
+  white-space: pre;
+  font-family: var(--ts-font-mono);
+  line-height: 1.38;
+  letter-spacing: 0;
+  display: block;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-mono-line.bold {
+  font-weight: 700;
+}
+
+.ts-mono-line.underline {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ts-mono-line.invert {
+  background: #16181d;
+  color: #fffdf9;
+  padding: 0 2px;
+}
+
+.ts-mono-line.sz-2x1 {
+  transform: scaleX(2);
+  transform-origin: left top;
+  width: 50%;
+}
+
+.ts-mono-line.sz-2x1.al-center {
+  transform-origin: center top;
+  margin: 0 auto;
+}
+
+.ts-mono-line.sz-2x1.al-right {
+  transform-origin: right top;
+  margin-left: auto;
+}
+
+.ts-mono-line.sz-1x2 {
+  transform: scaleY(1.85);
+  transform-origin: left top;
+  margin-bottom: 0.85em;
+}
+
+.ts-mono-line.sz-2x2 {
+  transform: scale(2, 1.85);
+  transform-origin: left top;
+  width: 50%;
+  margin-bottom: 0.9em;
+}
+
+.ts-mono-line.sz-2x2.al-center {
+  transform-origin: center top;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ts-mono-line.sz-2x2.al-right {
+  transform-origin: right top;
+  margin-left: auto;
+}
+
+.ts-logo-wrap {
+  display: flex;
+  width: 100%;
+  padding: 4px 0;
+}
+
+.ts-logo-img {
+  display: block;
+  image-rendering: pixelated;
+  max-width: 100%;
+  height: auto;
+}
+
+.ts-media-wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 4px 0;
+}
+
+.ts-media-wrap.al-left {
+  align-items: flex-start;
+}
+
+.ts-media-wrap.al-center {
+  align-items: center;
+}
+
+.ts-media-wrap.al-right {
+  align-items: flex-end;
+}
+
+.ts-barcode-svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ts-cut-cue {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1.5px dashed #9ca3af;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--ts-font-ui);
+  font-size: 9px;
+  font-weight: 600;
+  color: #6b7280;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ===================== Label Studio Artboard ===================== */
+.ts-label-liner {
+  background: #dfe4ec;
+  border: 1px solid #cbd2dc;
+  border-radius: 10px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: inset 0 1px 3px rgba(17, 24, 39, 0.06);
+}
+
+.ts-label-batch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 16px;
+  background: #dfe4ec;
+  border: 1px solid #cbd2dc;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.ts-sticker-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ts-sticker-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--ts-font-mono);
+  font-size: 9px;
+  color: #5b6474;
+}
+
+.ts-sticker {
+  position: relative;
+  background: #ffffff;
+  color: #111827;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.1), 0 0 0 1px rgba(17, 24, 39, 0.09);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.ts-sticker-border {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid #111827;
+  border-radius: 2px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 2px 6px;
+  padding: 4px 6px;
+  box-sizing: border-box;
+}
+
+.ts-sticker-border.no-border {
+  border-color: transparent;
+  padding: 0;
+}
+
+.ts-lel {
+  position: relative;
+  cursor: pointer;
+  min-width: 0;
+  border-radius: 2px;
+  outline: 1px solid transparent;
+  transition: outline-color 80ms ease, background 80ms ease;
+}
+
+.ts-lel:hover {
+  outline: 1px dashed rgba(13, 116, 206, 0.55);
+}
+
+.ts-lel.selected {
+  outline: 1.5px solid var(--ts-accent);
+  background: rgba(13, 116, 206, 0.06);
+}
+
+.ts-lel.span-2 {
+  grid-column: 1 / -1;
+}
+
+.ts-lel-header {
+  font-family: var(--ts-font-ui);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  color: #111827;
+}
+
+.ts-lel-divider {
+  width: 100%;
+  height: 1.5px;
+  background: #111827;
+  margin: 2px 0;
+}
+
+.ts-lel-field-lbl {
+  font-family: var(--ts-font-ui);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #4b5563;
+  line-height: 1.1;
+}
+
+.ts-lel-field-val {
+  font-family: var(--ts-font-mono);
+  color: #111827;
+  line-height: 1.18;
+  word-break: break-word;
+}
+
+.ts-gap-indicator {
+  font-family: var(--ts-font-mono);
+  font-size: 9px;
+  color: #6b7280;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-top: 1px dashed #9ca3af;
+  border-bottom: 1px dashed #9ca3af;
+  padding: 2px 14px;
+}
+
+@media (max-width: 780px) {
+  .ts-label-batch-grid {
+    grid-template-columns: 1fr;
+  }
+}

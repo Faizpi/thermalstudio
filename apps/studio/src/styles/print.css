@@ -1,0 +1,53 @@
+/* Dedicated print-only portal isolation */
+#ts-print-portal {
+  display: none;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ts-app,
+  .ts-modal-backdrop,
+  .ts-toast {
+    display: none !important;
+  }
+
+  #ts-print-portal {
+    display: block !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .ts-print-receipt {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 2mm;
+    box-sizing: border-box;
+  }
+
+  .ts-print-label-page {
+    box-sizing: border-box;
+    background: #ffffff !important;
+    color: #000000 !important;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+
+  .ts-print-label-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
