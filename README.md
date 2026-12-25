@@ -4,26 +4,27 @@
 
 # Thermal Studio
 
-**Open-source, zero-backend thermal receipt simulator, industrial barcode label designer, and POS developer code generator.**
+**Open-source, zero-backend thermal receipt simulator, barcode label designer, and POS developer code generator.**
 
-Design `58mm` / `80mm` receipts and millimeter-accurate barcode stickers in a **Figma-inspired light-mode studio** — then export valid **ESC/POS**, **TSPL2**, **ZPL II**, **Flutter**, **Laravel PHP**, and **React / TypeScript** code directly from your browser.
+Design `58mm` / `80mm` receipts and millimeter-accurate warehouse SKU labels from scratch (**New Blank**) or ready-to-use presets in a **Figma-inspired light-mode studio** — then export valid **ESC/POS**, **TSPL2**, **ZPL II**, **Flutter**, **Laravel PHP**, and **React / TypeScript** code directly from your browser.
 
 <p>
+  <a href="https://faizpi.github.io/thermalstudio/"><img src="https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0D74CE?style=flat-square&logo=githubpages&logoColor=white" alt="Live Demo" /></a>
   <a href="https://github.com/Faizpi/thermalstudio/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Faizpi/thermalstudio/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
   <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.9" />
   <img src="https://img.shields.io/badge/Backend-Zero--Backend-0E9F6E?style=flat-square" alt="Zero-Backend" />
   <img src="https://img.shields.io/badge/Protocols-ESC%2FPOS%20%E2%80%A2%20TSPL2%20%E2%80%A2%20ZPL%20II-0D74CE?style=flat-square" alt="Protocols" />
-  <img src="https://img.shields.io/badge/Tests-Vitest%2019%2F19-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest" />
+  <img src="https://img.shields.io/badge/Tests-Vitest%2021%2F21-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-111827?style=flat-square" alt="MIT License" /></a>
 </p>
 
 <p>
+  <a href="https://faizpi.github.io/thermalstudio/"><strong>Try Live Demo</strong></a> ·
   <a href="#why-thermal-studio">Features</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#hardware-simulation-matrix">Hardware Matrix</a> ·
   <a href="#quick-start">Quick Start</a> ·
-  <a href="#drop-in-pos-integration">POS Integration</a> ·
-  <a href="#monorepo-structure">Architecture</a>
+  <a href="#drop-in-pos-integration">POS Integration</a>
 </p>
 
 <br />
@@ -40,10 +41,11 @@ Building receipts and warehouse labels usually means wasting rolls of thermal pa
 
 | Feature | What It Solves |
 |---|---|
+| **Start From Scratch (`New Blank`)** | One-click **`New Blank`** button in the top toolbar lets you build a `58mm` receipt, `80mm` receipt, minimal POS starter, or blank sticker label with interactive quick-add buttons right on the paper. |
 | **Zero-Backend & Private** | 100% client-side. Layout wrapping, 1-bit dithering, barcodes/QR, ESC/POS bytes, TSPL2/ZPL II, and code generation run locally in the browser. |
 | **Hardware-Accurate Columns** | Simulates real `32/42` columns (`58mm`) and `48/64` columns (`80mm`) — including automatic half-width wrapping (`16/24` cols) when text uses `2×1` or `2×2` scaling. |
 | **1-Bit Monochrome Dithering** | Upload PNG/JPG/SVG logos → instant **Floyd-Steinberg**, **Atkinson**, or **Binary Threshold** dithering with auto byte-aligned widths (`×8px` for `GS v 0`), threshold slider, and invert. |
-| **Dual Mode: Receipts + Labels** | Switch seamlessly between roll receipts (`ESC/POS`) and die-cut industrial barcode stickers (`TSPL2` / `ZPL II`) with **CSV batch import**. |
+| **Dual Mode: Receipts + Labels** | Switch seamlessly between roll receipts (`ESC/POS`) and die-cut warehouse barcode stickers (`TSPL2` / `ZPL II`) with **CSV batch import**. |
 | **POS-Ready Codegen (Static + Dynamic)** | Export **parameterized functions & service classes** ready to drop into **Flutter**, **Laravel**, or **React / Node** — not just hardcoded strings. |
 | **Single Source of Truth JSON** | One JSON schema drives preview, `@media print`, High-DPI PNG export, bytecode compilers, `localStorage` autosave, and compressed share links (`#doc=...`). |
 | **Direct Hardware Test Print** | Stream raw `Uint8Array` payloads via **Web Serial**, **Web Bluetooth (BLE)**, **WebUSB**, or **RawBT (Android)** directly from Chromium. |
@@ -66,10 +68,15 @@ Building receipts and warehouse labels usually means wasting rolls of thermal pa
     </td>
   </tr>
   <tr>
-    <td colspan="2" align="center">
-      <img src="docs/screenshots/label-batch-tspl.png" alt="Industrial Cable Label Batch CSV Grid and TSPL2" width="100%" />
+    <td width="50%" align="center">
+      <img src="docs/screenshots/label-batch-tspl.png" alt="Warehouse SKU Label Batch CSV Grid and TSPL2" width="100%" />
       <br />
-      <sub><b>Industrial Label Mode + Batch CSV + TSPL2</b> — Paste or upload CSV rows to auto-generate a 2×3 sticker sheet and ready-to-send <code>TSPL2</code> / <code>ZPL II</code> scripts.</sub>
+      <sub><b>Warehouse SKU Labels + Batch CSV + TSPL2</b> — Paste or upload CSV rows to auto-generate a 2×3 sticker sheet and ready-to-send <code>TSPL2</code> / <code>ZPL II</code> scripts.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/custom-blank-builder.png" alt="New Blank Custom Receipt Canvas" width="100%" />
+      <br />
+      <sub><b>Build Your Own (<code>New Blank</code>)</b> — Start from an empty 58mm/80mm roll or sticker canvas with one-click block builders right inside the paper.</sub>
     </td>
   </tr>
 </table>
@@ -78,7 +85,7 @@ Building receipts and warehouse labels usually means wasting rolls of thermal pa
 
 ## Hardware Simulation Matrix
 
-| Parameter | 58mm Receipt | 80mm Receipt | Industrial Label Mode |
+| Parameter | 58mm Receipt | 80mm Receipt | Warehouse Label Mode |
 |---|---|---|---|
 | **Physical Media** | `58 mm` roll | `80 mm` roll | `50×30`, `70×40`, `100×50 mm` or custom |
 | **Effective Print Area** | `48 mm` (`384 px` @203 DPI) | `72 mm` (`576 px` @203 DPI) | Exact `mm` @ `203` / `300 DPI` |
@@ -90,12 +97,13 @@ Building receipts and warehouse labels usually means wasting rolls of thermal pa
 
 ---
 
-## Built-In Presets (1-Click Demo)
+## Built-In Presets + Start From Scratch
 
-1. **Faizpi Coffee (F&B — 58mm):** Dithered logo, `2×1` header, modifiers, Service Charge `5%`, PB1 `10%`, rounding `100`, Wi-Fi block, raster e-Receipt QR, partial cut.
-2. **Faizpi Retail POS (80mm):** Single-line compact table, per-item & document `%` discounts, `Rp` jutaan formatting, PPN `11%`, `CODE128` invoice barcode, full cut.
-3. **Bank Sampah Digital (58mm):** Decimal `kg` quantities, total saldo credit, member ID metadata, verification QR code.
-4. **Faizpi Cable Plant 1 Label (70×40mm):** Pre-loaded with 6 CSV batch rows (`CBL-NYM-3X25` → `CBL-COAX-RG6`), `CODE128` barcode, and instant `TSPL2` / `ZPL II` compilation.
+- **New Blank (`Buat Sendiri`)**: Empty `58mm` receipt, empty `80mm` receipt, minimal POS starter, or blank `70×40mm` sticker label.
+- **Faizpi Coffee (F&B — 58mm):** Dithered logo, `2×1` header, modifiers, Service Charge `5%`, PB1 `10%`, rounding `100`, Wi-Fi block, raster e-Receipt QR, partial cut.
+- **Faizpi Retail POS (80mm):** Single-line compact table, per-item & document `%` discounts, `Rp` jutaan formatting, PPN `11%`, `CODE128` invoice barcode, full cut.
+- **Bank Sampah Digital (58mm):** Decimal `kg` quantities, total saldo credit, member ID metadata, verification QR code.
+- **Warehouse SKU Label (70×40mm):** Pre-loaded with 6 CSV batch rows (`SKU-ARB-250` → `SKU-CUP-12OZ`), expiry date, rack/bin, `CODE128` barcode, and instant `TSPL2` / `ZPL II` compilation.
 
 ---
 
@@ -123,7 +131,7 @@ pnpm typecheck   # Strict TypeScript check across core & studio
 pnpm build       # Build production bundles for core + studio
 ```
 
-> **Tip:** To deploy your own public static demo for free, open **Settings → Pages** in your fork and set **Source** to **GitHub Actions** — `.github/workflows/pages.yml` is already included.
+> **Live Hosted App:** [https://faizpi.github.io/thermalstudio/](https://faizpi.github.io/thermalstudio/) (auto-deployed via `.github/workflows/pages.yml`).
 
 ---
 
@@ -141,8 +149,8 @@ const doc = clonePresetDocument('coffee-58');
 doc.variables.invoice_no = 'INV-2026-0199';
 const { bytes, hex, base64, warnings } = encodeEscPos(doc);
 
-// Compile industrial CSV batch -> TSPL2 / ZPL II payload
-const labelDoc = clonePresetDocument('cable-label-70x40');
+// Compile warehouse SKU CSV batch -> TSPL2 / ZPL II payload
+const labelDoc = clonePresetDocument('warehouse-label-70x40');
 const { script, labelCount } = encodeTspl(labelDoc.label);
 ```
 
@@ -188,8 +196,8 @@ thermalstudio/
 │           ├── raster/      # Floyd-Steinberg / Atkinson / Threshold + GS v 0
 │           ├── encoders/    # escpos.ts, tspl.ts, zpl.ts
 │           ├── codegen/     # flutter.ts, laravel.ts, javascript.ts
-│           ├── presets/     # 4 realistic ready-to-demo templates
-│           └── __tests__/   # 19 Vitest unit tests
+│           ├── presets/     # Presets + createBlankDocument() factory
+│           └── __tests__/   # 21 Vitest unit tests
 ├── apps/
 │   └── studio/              # Vite + React 19 + Zustand + Vanilla CSS Studio IDE
 └── examples/                # Runnable integration snippets (flutter, laravel, react)

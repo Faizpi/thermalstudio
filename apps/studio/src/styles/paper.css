@@ -428,3 +428,90 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ===================== Blank Canvas Quick Builders ===================== */
+.ts-blank-builder {
+  border: 1.5px dashed rgba(13, 116, 206, 0.38);
+  background: #f5f9ff;
+  border-radius: 8px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  font-family: var(--ts-font-ui);
+}
+
+.ts-blank-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ts-blank-sub {
+  margin: 0;
+  font-size: 10.5px;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.ts-blank-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.ts-blank-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+}
+
+.ts-blank-add-btn:hover {
+  border-color: var(--ts-accent);
+  background: var(--ts-surface-active);
+  color: var(--ts-accent);
+}
+
+.ts-blank-add-btn.full {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+.ts-blank-sticker {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1.5px dashed rgba(13, 116, 206, 0.38);
+  border-radius: 4px;
+  background: #f5f9ff;
+  padding: 8px;
+  text-align: center;
+  font-family: var(--ts-font-ui);
+}
+
+.ts-blank-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+

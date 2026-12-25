@@ -41,13 +41,13 @@ export const WASTE_BANK_LOGO_SVG =
     </svg>`,
   );
 
-export const SAMPLE_CABLE_CSV = `part_no,desc,lot_no,qty,mfg_date,operator,barcode
-CBL-NYM-3X25,NYM 3x2.5mm2 Cu/PVC,LOT-2612-A01,100 m,25/12/2026,Rizal H.,899100261201
-CBL-NYY-4X16,NYY 4x16mm2 Underground,LOT-2612-A02,250 m,25/12/2026,Dina P.,899100261202
-CBL-NYA-1X15,NYA 1x1.5mm2 Red Roll,LOT-2612-A03,100 m,25/12/2026,Budi S.,899100261203
-CBL-NYYHY-3X15,NYYHY 3x1.5mm2 Flex,LOT-2612-A04,50 m,25/12/2026,Rizal H.,899100261204
-CBL-XLPE-1X50,XLPE 1x50mm2 HV Core,LOT-2612-A05,500 m,25/12/2026,Andi K.,899100261205
-CBL-COAX-RG6,RG6 Coaxial Shielded,LOT-2612-A06,305 m,25/12/2026,Siti M.,899100261206`;
+export const SAMPLE_WAREHOUSE_CSV = `sku,product,lot_no,qty,exp_date,rack,barcode
+SKU-ARB-250,Arabica Gayo Beans 250g,LOT-2612-01,24 pcs,12/2027,A1-04,899100261201
+SKU-RBS-500,Robusta Lampung Roast 500g,LOT-2612-02,16 pcs,12/2027,A1-08,899100261202
+SKU-MTC-100,Uji Matcha Powder 100g,LOT-2612-03,30 pcs,09/2027,B2-02,899100261203
+SKU-OAT-1000,Barista Oat Milk 1L Pack,LOT-2612-04,12 box,06/2027,C1-01,899100261204
+SKU-SYR-750,Palm Sugar Syrup 750ml,LOT-2612-05,20 btl,10/2027,B3-05,899100261205
+SKU-CUP-12OZ,Double-Wall Cup 12oz (50),LOT-2612-06,40 slv,N/A,D4-11,899100261206`;
 
 export interface LabelSizePreset {
   id: string;
@@ -71,14 +71,14 @@ export const DEFAULT_LABEL_CONFIG: LabelConfig = {
   dpi: 203,
   showBorder: true,
   copiesPerRow: 1,
-  batchCsv: SAMPLE_CABLE_CSV,
+  batchCsv: SAMPLE_WAREHOUSE_CSV,
   elements: [
     {
       id: 'le1',
       type: 'header',
       enabled: true,
       colSpan: 2,
-      value: 'FAIZPI CABLE PLANT 1 - QC',
+      value: 'FAIZPI WAREHOUSE - QC OK',
       align: 'center',
       bold: true,
       fontSizeMm: 3.1,
@@ -89,8 +89,8 @@ export const DEFAULT_LABEL_CONFIG: LabelConfig = {
       type: 'field',
       enabled: true,
       colSpan: 2,
-      label: 'PART NO / SKU',
-      value: '{{part_no}}',
+      label: 'SKU CODE',
+      value: '{{sku}}',
       bold: true,
       fontSizeMm: 3.4,
     },
@@ -99,8 +99,8 @@ export const DEFAULT_LABEL_CONFIG: LabelConfig = {
       type: 'field',
       enabled: true,
       colSpan: 2,
-      label: 'SPECIFICATION',
-      value: '{{desc}}',
+      label: 'PRODUCT NAME',
+      value: '{{product}}',
       bold: false,
       fontSizeMm: 2.6,
     },
@@ -119,7 +119,7 @@ export const DEFAULT_LABEL_CONFIG: LabelConfig = {
       type: 'field',
       enabled: true,
       colSpan: 1,
-      label: 'LENGTH / QTY',
+      label: 'QTY / PACK',
       value: '{{qty}}',
       bold: true,
       fontSizeMm: 2.4,
@@ -129,8 +129,8 @@ export const DEFAULT_LABEL_CONFIG: LabelConfig = {
       type: 'field',
       enabled: true,
       colSpan: 1,
-      label: 'MFG DATE',
-      value: '{{mfg_date}}',
+      label: 'EXP DATE',
+      value: '{{exp_date}}',
       bold: false,
       fontSizeMm: 2.2,
     },
@@ -139,8 +139,8 @@ export const DEFAULT_LABEL_CONFIG: LabelConfig = {
       type: 'field',
       enabled: true,
       colSpan: 1,
-      label: 'OPERATOR',
-      value: '{{operator}}',
+      label: 'RACK / BIN',
+      value: '{{rack}}',
       bold: false,
       fontSizeMm: 2.2,
     },
@@ -547,14 +547,14 @@ export const PRESETS: StudioPreset[] = [
     },
   },
   {
-    id: 'cable-label-70x40',
-    label: 'Industrial Cable Label',
-    subtitle: 'Batch CSV 6 rows, TSPL2 & ZPL II',
+    id: 'warehouse-label-70x40',
+    label: 'Warehouse SKU Label',
+    subtitle: 'Batch CSV 6 SKUs, TSPL2 & ZPL II',
     badge: '70×40mm',
     document: {
       version: 1,
-      id: 'cable-label-70x40',
-      name: 'Faizpi Cable Plant 1 Label',
+      id: 'warehouse-label-70x40',
+      name: 'Faizpi Warehouse SKU Label',
       mode: 'label',
       paper: { widthMm: 58, printableWidthMm: 48, dpi: 203, font: 'A', columns: 32 },
       currency: { symbol: 'Rp', locale: 'id-ID', decimals: 0, position: 'prefix' },
@@ -569,3 +569,136 @@ export function clonePresetDocument(presetId: string): ThermalDocument {
   const found = PRESETS.find((p) => p.id === presetId) ?? PRESETS[0];
   return JSON.parse(JSON.stringify(found.document)) as ThermalDocument;
 }
+
+export type BlankDocumentKind =
+  | 'receipt-58'
+  | 'receipt-80'
+  | 'receipt-starter-58'
+  | 'label-70x40';
+
+export function createBlankDocument(kind: BlankDocumentKind): ThermalDocument {
+  const emptyLabel: LabelConfig = {
+    widthMm: 70,
+    heightMm: 40,
+    gapMm: 2,
+    paddingMm: 2.5,
+    dpi: 203,
+    showBorder: true,
+    elements: [],
+    batchCsv: '',
+    copiesPerRow: 1,
+  };
+
+  if (kind === 'label-70x40') {
+    return {
+      version: 1,
+      id: `custom-label-${Date.now().toString(36)}`,
+      name: 'Custom Sticker Label',
+      mode: 'label',
+      paper: { widthMm: 58, printableWidthMm: 48, dpi: 203, font: 'A', columns: 32 },
+      currency: { symbol: 'Rp', locale: 'id-ID', decimals: 0, position: 'prefix' },
+      variables: {},
+      blocks: [],
+      label: emptyLabel,
+    };
+  }
+
+  if (kind === 'receipt-80') {
+    return {
+      version: 1,
+      id: `custom-80-${Date.now().toString(36)}`,
+      name: 'Custom Receipt 80mm',
+      mode: 'receipt',
+      paper: { widthMm: 80, printableWidthMm: 72, dpi: 203, font: 'A', columns: 48 },
+      currency: { symbol: 'Rp', locale: 'id-ID', decimals: 0, position: 'prefix' },
+      variables: {},
+      blocks: [],
+      label: emptyLabel,
+    };
+  }
+
+  if (kind === 'receipt-starter-58') {
+    return {
+      version: 1,
+      id: `starter-58-${Date.now().toString(36)}`,
+      name: 'My Custom Receipt',
+      mode: 'receipt',
+      paper: { widthMm: 58, printableWidthMm: 48, dpi: 203, font: 'A', columns: 32 },
+      currency: { symbol: 'Rp', locale: 'id-ID', decimals: 0, position: 'prefix' },
+      variables: {},
+      blocks: [
+        {
+          id: 's_title',
+          type: 'text',
+          enabled: true,
+          label: 'Store Header',
+          content: 'NAMA TOKO ANDA',
+          align: 'center',
+          bold: true,
+          underline: false,
+          invert: false,
+          size: '2x1',
+        },
+        {
+          id: 's_div1',
+          type: 'divider',
+          enabled: true,
+          label: 'Divider',
+          char: '-',
+          blankLines: 0,
+        },
+        {
+          id: 's_items',
+          type: 'items',
+          enabled: true,
+          label: 'Line Items',
+          layout: 'two-line',
+          showHeader: true,
+          items: [{ id: 'si1', name: 'Produk 1', qty: 1, price: 15000 }],
+        },
+        {
+          id: 's_totals',
+          type: 'totals',
+          enabled: true,
+          label: 'Totals',
+          discount: 0,
+          discountType: 'fixed',
+          serviceChargeRate: 0,
+          taxRate: 0,
+          taxLabel: 'PPN',
+          taxInclusive: false,
+          serviceBeforeTax: true,
+          roundingStep: 0,
+          showSubtotal: true,
+          paid: 20000,
+          paymentLabel: 'Tunai',
+          showChange: true,
+        },
+        {
+          id: 's_cut',
+          type: 'cut',
+          enabled: true,
+          label: 'Footer & Cut',
+          footerMessage: 'Terima kasih!',
+          footerAlign: 'center',
+          feedLines: 3,
+          cutMode: 'partial',
+        },
+      ],
+      label: emptyLabel,
+    };
+  }
+
+  return {
+    version: 1,
+    id: `custom-58-${Date.now().toString(36)}`,
+    name: 'Custom Receipt 58mm',
+    mode: 'receipt',
+    paper: { widthMm: 58, printableWidthMm: 48, dpi: 203, font: 'A', columns: 32 },
+    currency: { symbol: 'Rp', locale: 'id-ID', decimals: 0, position: 'prefix' },
+    variables: {},
+    blocks: [],
+    label: emptyLabel,
+  };
+}
+

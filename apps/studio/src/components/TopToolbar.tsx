@@ -4,7 +4,9 @@ import {
   ChevronDown,
   Download,
   FileJson,
+  FilePlus2,
   Image as ImageIcon,
+  LayoutTemplate,
   Link2,
   Printer,
   ReceiptText,
@@ -15,11 +17,55 @@ import {
   Upload,
   Usb,
 } from 'lucide-react';
-import { LABEL_SIZE_PRESETS, PRESETS, validateDocument } from '@thermal-studio/core';
+import {
+  LABEL_SIZE_PRESETS,
+  PRESETS,
+  validateDocument,
+  type BlankDocumentKind,
+} from '@thermal-studio/core';
 import { useStudioStore } from '../store/useStudioStore';
 import { exportLabelSheetPng, exportReceiptPng } from '../utils/pngExport';
 import { triggerDirectPrint } from '../utils/printSheet';
 import { createShareUrl } from '../utils/shareUrl';
+
+const BLANK_OPTIONS: Array<{
+  kind: BlankDocumentKind;
+  id: string;
+  title: string;
+  sub: string;
+  badge: string;
+  isLabel?: boolean;
+}> = [
+  {
+    kind: 'receipt-58',
+    id: 'new-blank-receipt-58',
+    title: 'Blank Receipt (58mm)',
+    sub: 'Kosong / mulai dari awal (32 col)',
+    badge: '58mm',
+  },
+  {
+    kind: 'receipt-80',
+    id: 'new-blank-receipt-80',
+    title: 'Blank Receipt (80mm)',
+    sub: 'Kosong / mulai dari awal (48 col)',
+    badge: '80mm',
+  },
+  {
+    kind: 'receipt-starter-58',
+    id: 'new-blank-receipt-starter-58',
+    title: 'Minimal POS Starter',
+    sub: 'Header + 1 Item + Totals + Cut',
+    badge: 'Starter',
+  },
+  {
+    kind: 'label-70x40',
+    id: 'new-blank-label',
+    title: 'Blank Sticker Label',
+    sub: 'Stiker kosong (custom mm & CSV)',
+    badge: 'Label',
+    isLabel: true,
+  },
+];
 
 export const TopToolbar: React.FC = () => {
   const {
@@ -31,6 +77,7 @@ export const TopToolbar: React.FC = () => {
     future,
     setMode,
     loadPreset,
+    createBlank,
     importDocument,
     setPaperWidth,
     setPaperFont,
@@ -41,7 +88,7 @@ export const TopToolbar: React.FC = () => {
     redo,
   } = useStudioStore();
 
-  const [openMenu, setOpenMenu] = useState<'preset' | 'json' | 'png' | null>(null);
+  const [openMenu, setOpenMenu] = useState<'new' | 'preset' | 'json' | 'png' | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
   const barRef = useRef<HTMLElement | null>(null);
 
@@ -117,7 +164,7 @@ export const TopToolbar: React.FC = () => {
 
   return (
     <header ref={barRef} className="ts-topbar" id="ts-topbar">
-      {/* Left: Brand + Dual Mode */}
+      {/* Left: Brand + Dual Mode + Prominent New Blank CTA */}
       <div className="ts-topbar-left">
         <div className="ts-brand">
           <img src="./logo.png" alt="Thermal Studio" className="ts-brand-logo" />
@@ -145,6 +192,56 @@ export const TopToolbar: React.FC = () => {
             Label
           </button>
         </div>
+
+        <div className="ts-dropdown">
+          <button
+            id="btn-new-blank"
+            type="button"
+            className="ts-btn accent-soft"
+            onClick={() => setOpenMenu(openMenu === 'new' ? null : 'new')}
+            title="Start a custom receipt or barcode label from scratch"
+          >
+            <FilePlus2 size={13} />
+            <span>New Blank</span>
+            <ChevronDown size={12} />
+          </button>
+
+          {openMenu === 'new' && (
+            <div className="ts-menu left" id="menu-new-blank" style={{ minWidth: 274 }}>
+              <div className="ts-menu-section-title">Buat Sendiri dari Awal</div>
+              {BLANK_OPTIONS.map((opt) => (
+                <button
+                  key={opt.kind}
+                  id={opt.id}
+                  type="button"
+                  className="ts-menu-item"
+                  onClick={() => {
+                    createBlank(opt.kind);
+                    setOpenMenu(null);
+                  }}
+                >
+                  <span
+                    className="ts-layer-icon"
+                    style={{ width: 26, height: 26, flexShrink: 0, color: 'var(--ts-accent)' }}
+                  >
+                    {opt.isLabel ? (
+                      <Barcode size={14} />
+                    ) : opt.kind === 'receipt-starter-58' ? (
+                      <LayoutTemplate size={14} />
+                    ) : (
+                      <FilePlus2 size={14} />
+                    )}
+                  </span>
+                  <div className="ts-menu-item-meta">
+                    <span>{opt.title}</span>
+                    <span className="ts-menu-item-sub">{opt.sub}</span>
+                  </div>
+                  <span className="ts-pill-tag">{opt.badge}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Center: Preset + Paper / Label Hardware Dimensions */}
@@ -162,7 +259,44 @@ export const TopToolbar: React.FC = () => {
           </button>
 
           {openMenu === 'preset' && (
-            <div className="ts-menu left" style={{ minWidth: 276 }}>
+            <div className="ts-menu left" style={{ minWidth: 282 }}>
+              <div className="ts-menu-section-title">Start From Scratch</div>
+              <button
+                type="button"
+                className="ts-menu-item"
+                onClick={() => {
+                  createBlank('receipt-58');
+                  setOpenMenu(null);
+                }}
+              >
+                <span className="ts-layer-icon" style={{ width: 26, height: 26, flexShrink: 0, color: 'var(--ts-accent)' }}>
+                  <FilePlus2 size={14} />
+                </span>
+                <div className="ts-menu-item-meta">
+                  <span>Blank Receipt (58mm)</span>
+                  <span className="ts-menu-item-sub">Start empty with quick-add blocks</span>
+                </div>
+                <span className="ts-pill-tag">58mm</span>
+              </button>
+              <button
+                type="button"
+                className="ts-menu-item"
+                onClick={() => {
+                  createBlank('label-70x40');
+                  setOpenMenu(null);
+                }}
+              >
+                <span className="ts-layer-icon" style={{ width: 26, height: 26, flexShrink: 0, color: 'var(--ts-accent)' }}>
+                  <Barcode size={14} />
+                </span>
+                <div className="ts-menu-item-meta">
+                  <span>Blank Label (70×40mm)</span>
+                  <span className="ts-menu-item-sub">Custom sticker fields &amp; CSV batch</span>
+                </div>
+                <span className="ts-pill-tag">Label</span>
+              </button>
+              <div className="ts-menu-sep" />
+              <div className="ts-menu-section-title">Ready-to-Use Presets</div>
               {PRESETS.map((preset) => (
                 <button
                   key={preset.id}

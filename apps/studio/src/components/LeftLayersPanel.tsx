@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import {
   parseCsv,
-  SAMPLE_CABLE_CSV,
+  SAMPLE_WAREHOUSE_CSV,
   type LabelElement,
   type LabelElementType,
   type ReceiptBlock,
@@ -194,6 +194,18 @@ export const LeftLayersPanel: React.FC = () => {
             </div>
 
             <div className="ts-layers-scroll">
+              {doc.label.elements.length === 0 && (
+                <div className="ts-empty-state" style={{ padding: '24px 12px' }}>
+                  <span style={{ fontSize: 11.5 }}>Belum ada elemen sticker.</span>
+                  <button
+                    type="button"
+                    className="ts-btn accent-soft"
+                    onClick={() => setAddOpen(true)}
+                  >
+                    <Plus size={12} /> Add First Field
+                  </button>
+                </div>
+              )}
               {doc.label.elements.map((el: LabelElement, idx: number) => (
                 <div
                   key={el.id}
@@ -265,7 +277,7 @@ export const LeftLayersPanel: React.FC = () => {
                 className="ts-textarea mono"
                 style={{ minHeight: 190 }}
                 value={doc.label.batchCsv}
-                placeholder="part_no,desc,lot_no,barcode&#10;SKU-01,Cable 3x2.5,LOT-A1,8990001"
+                placeholder="sku,product,lot_no,barcode&#10;SKU-01,Arabica Beans 250g,LOT-01,8990001"
                 onChange={(e) => updateLabelConfig({ batchCsv: e.target.value })}
               />
             </div>
@@ -298,8 +310,8 @@ export const LeftLayersPanel: React.FC = () => {
                 type="button"
                 className="ts-btn"
                 onClick={() => {
-                  updateLabelConfig({ batchCsv: SAMPLE_CABLE_CSV });
-                  showToast('Sample cable CSV loaded', 'info');
+                  updateLabelConfig({ batchCsv: SAMPLE_WAREHOUSE_CSV });
+                  showToast('Sample warehouse CSV loaded', 'info');
                 }}
               >
                 Sample
@@ -371,6 +383,21 @@ export const LeftLayersPanel: React.FC = () => {
       </div>
 
       <div className="ts-layers-scroll" id="ts-block-list">
+        {doc.blocks.length === 0 && (
+          <div className="ts-empty-state" style={{ padding: '28px 14px' }}>
+            <span style={{ fontSize: 11.5 }}>
+              Canvas kosong — mulai susun strukmu dari nol.
+            </span>
+            <button
+              id="btn-add-first-block"
+              type="button"
+              className="ts-btn accent-soft"
+              onClick={() => setAddOpen(true)}
+            >
+              <Plus size={12} /> Add First Block
+            </button>
+          </div>
+        )}
         {doc.blocks.map((block, idx) => (
           <div
             key={block.id}

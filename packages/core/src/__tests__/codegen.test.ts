@@ -39,7 +39,7 @@ describe('multi-target code generators', () => {
   });
 
   it('generates TSPL2/ZPL II helpers in label mode', () => {
-    const doc = clonePresetDocument('cable-label-70x40');
+    const doc = clonePresetDocument('warehouse-label-70x40');
     expect(generateFlutterCode(doc, 'dynamic')).toContain('buildTsplBatch');
     expect(generateFlutterCode(doc, 'static')).toContain('buildLabelZplBytes');
     expect(generateLaravelCode(doc, 'dynamic')).toContain('buildTsplBatch');

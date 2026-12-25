@@ -1,9 +1,22 @@
 import React, { useMemo } from 'react';
-import { expandLabelBatch, type LabelElement } from '@thermal-studio/core';
+import { AlignLeft, Barcode, Heading, Minus, QrCode } from 'lucide-react';
+import { expandLabelBatch, type LabelElement, type LabelElementType } from '@thermal-studio/core';
 import { useStudioStore } from '../store/useStudioStore';
 import { BarcodeSvg, QrCanvas } from './BarcodeMedia';
 
 const PX_PER_MM = 4.6;
+
+const QUICK_LABEL_FIELDS: Array<{
+  type: LabelElementType;
+  label: string;
+  icon: React.ReactNode;
+}> = [
+  { type: 'header', label: 'Header', icon: <Heading size={11} /> },
+  { type: 'field', label: 'Field', icon: <AlignLeft size={11} /> },
+  { type: 'barcode', label: 'Barcode', icon: <Barcode size={11} /> },
+  { type: 'qr', label: 'QR', icon: <QrCode size={11} /> },
+  { type: 'divider', label: 'Rule', icon: <Minus size={11} /> },
+];
 
 export const LabelArtboard: React.FC = () => {
   const {
@@ -11,6 +24,7 @@ export const LabelArtboard: React.FC = () => {
     labelViewMode,
     selectedLabelElementId,
     selectLabelElement,
+    addLabelElement,
     setRightTab,
   } = useStudioStore();
 
@@ -24,6 +38,7 @@ export const LabelArtboard: React.FC = () => {
 
   const expanded = useMemo(() => expandLabelBatch(label), [label]);
   const visibleLabels = labelViewMode === 'batch' ? expanded : expanded.slice(0, 1);
+  const hasVisibleElements = label.elements.some((el) => el.enabled);
 
   const renderElement = (el: LabelElement, idx: number, interactive: boolean) => {
     if (!el.enabled) return null;
@@ -143,9 +158,34 @@ export const LabelArtboard: React.FC = () => {
                 padding: `${padPx}px`,
               }}
             >
-              <div className={`ts-sticker-border ${label.showBorder ? '' : 'no-border'}`}>
-                {item.elements.map((el, eIdx) => renderElement(el, eIdx, idx === 0))}
-              </div>
+              {!hasVisibleElements ? (
+                <div className="ts-blank-sticker" id="ts-blank-label-builder">
+                  <p className="ts-blank-title" style={{ fontSize: 11.5 }}>
+                    Blank Sticker Canvas
+                  </p>
+                  <p className="ts-blank-sub" style={{ fontSize: 10 }}>
+                    Tambah elemen label pertamamu:
+                  </p>
+                  <div className="ts-blank-chip-row">
+                    {QUICK_LABEL_FIELDS.map((f) => (
+                      <button
+                        key={f.type}
+                        type="button"
+                        className="ts-blank-add-btn"
+                        style={{ padding: '4px 7px', fontSize: 10 }}
+                        onClick={() => addLabelElement(f.type)}
+                      >
+                        {f.icon}
+                        + {f.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className={`ts-sticker-border ${label.showBorder ? '' : 'no-border'}`}>
+                  {item.elements.map((el, eIdx) => renderElement(el, eIdx, idx === 0))}
+                </div>
+              )}
             </div>
             {labelViewMode === 'single' && (
               <div className="ts-gap-indicator" style={{ alignSelf: 'center', marginTop: 10 }}>

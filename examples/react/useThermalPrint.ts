@@ -29,8 +29,8 @@ export function compilePosReceipt(
   return encodeEscPos(filledDoc);
 }
 
-export function compileCableLabelsCsv(csvText: string) {
-  const doc = clonePresetDocument('cable-label-70x40');
+export function compileWarehouseLabelsCsv(csvText: string) {
+  const doc = clonePresetDocument('warehouse-label-70x40');
   return encodeTspl({ ...doc.label, batchCsv: csvText });
 }
 

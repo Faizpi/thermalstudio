@@ -1,5 +1,15 @@
 import React, { useEffect, useMemo } from 'react';
-import { Scissors } from 'lucide-react';
+import {
+  AlignLeft,
+  Barcode,
+  Calculator,
+  Image as ImageIcon,
+  ListOrdered,
+  Minus,
+  QrCode,
+  Scissors,
+  Type,
+} from 'lucide-react';
 import {
   alignLine,
   calculateTotals,
@@ -14,10 +24,28 @@ import {
   wrapText,
   type ItemsBlock,
   type LogoBlock,
+  type ReceiptBlock,
 } from '@thermal-studio/core';
 import { useStudioStore } from '../store/useStudioStore';
 import { ditherImageSrc } from '../utils/imageDither';
 import { BarcodeSvg, QrCanvas } from './BarcodeMedia';
+
+const QUICK_ADD_BLOCKS: Array<{
+  type: ReceiptBlock['type'];
+  label: string;
+  icon: React.ReactNode;
+  full?: boolean;
+}> = [
+  { type: 'logo', label: 'Logo', icon: <ImageIcon size={12} /> },
+  { type: 'text', label: 'Text / Header', icon: <Type size={12} /> },
+  { type: 'kv', label: 'Key-Value', icon: <AlignLeft size={12} /> },
+  { type: 'items', label: 'Line Items', icon: <ListOrdered size={12} /> },
+  { type: 'totals', label: 'Totals & Tax', icon: <Calculator size={12} /> },
+  { type: 'qr', label: 'QR Code', icon: <QrCode size={12} /> },
+  { type: 'barcode', label: '1D Barcode', icon: <Barcode size={12} /> },
+  { type: 'divider', label: 'Divider', icon: <Minus size={12} /> },
+  { type: 'cut', label: 'Footer & Paper Cut', icon: <Scissors size={12} />, full: true },
+];
 
 const SerratedEdge: React.FC<{ position: 'top' | 'bottom'; width: number }> = ({
   position,
@@ -59,6 +87,7 @@ export const ReceiptPaper: React.FC = () => {
     showTemplateTokens,
     ditheredBitmaps,
     selectBlock,
+    addBlock,
     setDitheredBitmap,
   } = useStudioStore();
 
@@ -176,6 +205,29 @@ export const ReceiptPaper: React.FC = () => {
                     className={`ts-col-grid-cell ${(idx + 1) % 8 === 0 ? 'major' : ''}`}
                   />
                 ))}
+              </div>
+            )}
+
+            {!doc.blocks.some((b) => b.enabled) && (
+              <div className="ts-blank-builder" id="ts-blank-receipt-builder">
+                <p className="ts-blank-title">Blank Receipt Canvas</p>
+                <p className="ts-blank-sub">
+                  Mulai susun strukmu sendiri — klik blok di bawah untuk menambahkan:
+                </p>
+                <div className="ts-blank-grid">
+                  {QUICK_ADD_BLOCKS.map((item) => (
+                    <button
+                      key={item.type}
+                      id={`blank-add-${item.type}`}
+                      type="button"
+                      className={`ts-blank-add-btn ${item.full ? 'full' : ''}`}
+                      onClick={() => addBlock(item.type)}
+                    >
+                      {item.icon}
+                      <span>+ {item.label}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
 

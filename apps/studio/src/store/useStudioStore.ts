@@ -1,10 +1,12 @@
 import { create } from 'zustand';
 import {
   clonePresetDocument,
+  createBlankDocument,
   getPaperColumns,
   getPaperPrintableWidthMm,
   makeBlockId,
   validateDocument,
+  type BlankDocumentKind,
   type LabelConfig,
   type LabelElement,
   type LabelElementType,
@@ -227,6 +229,7 @@ interface StudioState {
   // Actions
   setMode: (mode: 'receipt' | 'label') => void;
   loadPreset: (presetId: string) => void;
+  createBlank: (kind: BlankDocumentKind) => void;
   importDocument: (doc: ThermalDocument) => void;
   setPaperWidth: (widthMm: PaperWidthMm) => void;
   setPaperFont: (font: FontType) => void;
@@ -328,6 +331,31 @@ export const useStudioStore = create<StudioState>((set, get) => {
         future: [],
       });
       get().showToast(`Loaded preset: ${doc.name}`, 'success');
+    },
+
+    createBlank: (kind) => {
+      const doc = createBlankDocument(kind);
+      persistDocument(doc);
+      const nextPast = [...get().past.slice(-MAX_HISTORY + 1), cloneDoc(get().document)];
+      set({
+        document: doc,
+        activePresetId: null,
+        ditheredBitmaps: {},
+        selectedBlockId: doc.blocks[0]?.id ?? null,
+        selectedLabelElementId: doc.label.elements[0]?.id ?? null,
+        rightTab: 'design',
+        codeTab: doc.mode === 'label' ? 'tspl' : 'hex',
+        labelViewMode: 'single',
+        past: nextPast,
+        future: [],
+      });
+      const label =
+        kind === 'label-70x40'
+          ? 'Started blank sticker label — add fields to build your own!'
+          : kind === 'receipt-starter-58'
+            ? 'Started minimal POS starter receipt!'
+            : `Started blank ${doc.paper.widthMm}mm receipt — add blocks to build your own!`;
+      get().showToast(label, 'success');
     },
 
     importDocument: (doc) => {
